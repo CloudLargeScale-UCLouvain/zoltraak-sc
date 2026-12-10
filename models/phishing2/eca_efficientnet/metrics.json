@@ -1,0 +1,20 @@
+{
+  "cv_accuracies": [
+    0.8755,
+    0.8755,
+    0.8966,
+    0.8621,
+    0.9052,
+    0.8793,
+    0.9052,
+    0.8707,
+    0.9052,
+    0.8664
+  ],
+  "cv_mean": 0.8842,
+  "test_accuracy": 0.866,
+  "test_f1": 0.8612,
+  "test_auc_roc": 0.9382,
+  "correct_malicious": 242,
+  "total_malicious": 291
+}

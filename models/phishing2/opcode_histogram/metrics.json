@@ -1,0 +1,23 @@
+{
+  "cv_accuracy_mean": 0.9419,
+  "cv_accuracy_std": 0.0077,
+  "test_accuracy": 0.9519,
+  "test_precision": 0.9458,
+  "test_recall": 0.9588,
+  "test_f1": 0.9522,
+  "test_auc_roc": 0.9824,
+  "confusion_matrix": [
+    [
+      275,
+      16
+    ],
+    [
+      12,
+      279
+    ]
+  ],
+  "n_train": 2322,
+  "n_test": 582,
+  "correct_malicious": 279,
+  "total_malicious": 291
+}

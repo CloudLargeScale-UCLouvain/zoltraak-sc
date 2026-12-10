@@ -1,0 +1,18 @@
+[package]
+name = "zoltraak_native"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "zoltraak_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py310"] }
+primitive-types = "0.12"
+sha3 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

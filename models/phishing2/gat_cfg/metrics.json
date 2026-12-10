@@ -1,0 +1,28 @@
+{
+  "model_type": "gat",
+  "test_accuracy": 0.9158,
+  "test_precision": 0.9231,
+  "test_recall": 0.9072,
+  "test_f1": 0.9151,
+  "test_auc_roc": 0.9722,
+  "confusion_matrix": [
+    [
+      269,
+      22
+    ],
+    [
+      27,
+      264
+    ]
+  ],
+  "n_train": 2322,
+  "n_test": 582,
+  "correct_malicious": 264,
+  "total_malicious": 291,
+  "epochs_trained": 80,
+  "hidden_dim": 64,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "batch_size": 64,
+  "n_parameters": 80513
+}

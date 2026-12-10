@@ -1,0 +1,2 @@
+# Python dependencies. Run ./setup.sh to install these plus Foundry/Anvil.
+requests>=2.31.0,<3

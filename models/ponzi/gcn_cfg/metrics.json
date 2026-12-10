@@ -1,0 +1,28 @@
+{
+  "model_type": "gcn",
+  "test_accuracy": 0.8613,
+  "test_precision": 0.8511,
+  "test_recall": 0.8759,
+  "test_f1": 0.8633,
+  "test_auc_roc": 0.9533,
+  "confusion_matrix": [
+    [
+      116,
+      21
+    ],
+    [
+      17,
+      120
+    ]
+  ],
+  "n_train": 1094,
+  "n_test": 274,
+  "correct_malicious": 120,
+  "total_malicious": 137,
+  "epochs_trained": 80,
+  "hidden_dim": 64,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "batch_size": 64,
+  "n_parameters": 7617
+}

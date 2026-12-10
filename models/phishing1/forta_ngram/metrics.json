@@ -1,0 +1,29 @@
+{
+  "cv_accuracy_mean": 0.8873,
+  "cv_accuracy_std": 0.0114,
+  "test_accuracy": 0.8968,
+  "test_precision": 0.8859,
+  "test_recall": 0.909,
+  "test_f1": 0.8973,
+  "test_auc_roc": 0.9572,
+  "confusion_matrix": [
+    [
+      622,
+      81
+    ],
+    [
+      63,
+      629
+    ]
+  ],
+  "n_train": 5573,
+  "n_test": 1395,
+  "correct_malicious": 629,
+  "total_malicious": 692,
+  "tfidf_ngram_range": [
+    1,
+    4
+  ],
+  "tfidf_max_features": 50000,
+  "vocabulary_size": 50000
+}
