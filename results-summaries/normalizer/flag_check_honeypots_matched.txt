@@ -1,0 +1,13 @@
+refused: benign 0 / 110  malicious 0 / 110
+opcode_histogram   no flag  acc 0.9682  FPR 0.0364  TPR 0.9727
+opcode_histogram   flag     acc 0.9682  FPR 0.0364  TPR 0.9727
+forta_ngram        no flag  acc 0.9500  FPR 0.0545  TPR 0.9545
+forta_ngram        flag     acc 0.9500  FPR 0.0545  TPR 0.9545
+cnn_bytecode       no flag  acc 0.9273  FPR 0.1091  TPR 0.9636
+cnn_bytecode       flag     acc 0.9273  FPR 0.1091  TPR 0.9636
+eca_efficientnet   no flag  acc 0.7636  FPR 0.2545  TPR 0.7818
+eca_efficientnet   flag     acc 0.7636  FPR 0.2545  TPR 0.7818
+gcn_cfg            no flag  acc 0.8864  FPR 0.1091  TPR 0.8818
+gcn_cfg            flag     acc 0.8864  FPR 0.1091  TPR 0.8818
+gat_cfg            no flag  acc 0.9273  FPR 0.0909  TPR 0.9455
+gat_cfg            flag     acc 0.9273  FPR 0.0909  TPR 0.9455

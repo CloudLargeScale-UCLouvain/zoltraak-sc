@@ -1,0 +1,7 @@
+dataset,mean_t30,mean_t10,mean_t5,pairs_lower_t10,pairs_higher_t10,pairs_lower_t5,pairs_higher_t5
+Phishing-1,0.933,0.887,0.797,12,1,14,0
+Phishing-2,0.897,0.864,0.705,8,5,17,2
+Honeypot,0.706,0.627,0.479,13,6,19,5
+Ponzi,0.881,0.811,0.775,12,0,17,1
+Rug pull,0.884,0.85,0.777,6,1,18,1
+All datasets,0.86,0.808,0.707,51,13,85,9

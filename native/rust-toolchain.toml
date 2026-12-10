@@ -1,0 +1,8 @@
+# Pinned toolchain for reproducible builds of the native EVM.
+# The crate depends on primitive-types 0.12 / pyo3 0.22, which build cleanly on
+# this channel. Validated builds: rustc 1.89.0 (CPython 3.10) and rustc 1.97.1
+# (CPython 3.12), both differential-tested to zero divergence against the Python
+# interpreter.
+[toolchain]
+channel = "1.89.0"
+components = ["cargo", "rustc"]

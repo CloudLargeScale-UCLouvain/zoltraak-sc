@@ -1,0 +1,39 @@
+% tab:evasion --- RQ1 ASR, 4 strategies x 6 classifiers x 5 tasks
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{ll llllll}
+\toprule
+\textbf{Task} & \textbf{Strategy} & \textbf{HSC} & \textbf{Forta} & \textbf{CNN} & \textbf{ECA} & \textbf{GCN} & \textbf{GAT} \\
+\midrule
+\multirow{4}{*}{Phish-1} & Random & $96.7^{0.8}$ & $99.7^{0.1}$ & $\mathbf{99.9^{0.1}}$ & $\mathbf{99.9^{0.1}}$ & $99.9^{0.1}$ & $79.6^{1.0}$ \\
+ & MAB & $98.5^{0.2}$ & $\mathbf{99.8}$ & $\mathbf{99.9^{0.1}}$ & $\mathbf{99.9^{0.1}}$ & $\mathbf{100}$ & $92.3^{3.4}$ \\
+ & GA-soft & $\mathbf{99.9^{0.1}}$ & $99.7^{0.1}$ & $\mathbf{99.9^{0.1}}$ & $\mathbf{99.9^{0.1}}$ & $99.9^{0.1}$ & $\mathbf{99.6^{0.3}}$ \\
+ & GA-hard & $\mathbf{99.9^{0.1}}$ & $99.7^{0.1}$ & $\mathbf{99.9^{0.1}}$ & $\mathbf{99.9^{0.1}}$ & $99.9^{0.1}$ & $99.4^{0.2}$ \\
+\midrule
+\multirow{4}{*}{Phish-2} & Random & $96.1^{1.0}$ & $\mathbf{100}$ & $99.5$ & $\mathbf{100}$ & $\mathbf{100}$ & $89.9^{0.5}$ \\
+ & MAB & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $98.6^{0.5}$ \\
+ & GA-soft & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ \\
+ & GA-hard & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ \\
+\midrule
+\multirow{4}{*}{Rug} & Random & $69.3^{1.1}$ & $\mathbf{99.4}$ & $77.8^{2.3}$ & $\mathbf{99.4}$ & $98.5^{0.3}$ & $99.3^{0.2}$ \\
+ & MAB & $74.6^{2.6}$ & $\mathbf{99.4}$ & $88.2^{0.9}$ & $\mathbf{99.4}$ & $\mathbf{99.4}$ & $\mathbf{99.4}$ \\
+ & GA-soft & $\mathbf{99.0^{0.2}}$ & $99.0^{0.2}$ & $\mathbf{99.0^{0.2}}$ & $99.0^{0.2}$ & $99.0^{0.2}$ & $99.0^{0.2}$ \\
+ & GA-hard & $98.9^{0.2}$ & $99.0^{0.2}$ & $98.8^{0.3}$ & $99.0^{0.2}$ & $99.0^{0.2}$ & $99.0^{0.2}$ \\
+\midrule
+\multirow{4}{*}{Ponzi} & Random & $63.4^{1.1}$ & $85.3^{0.6}$ & $79.6^{2.2}$ & $\mathbf{83.9^{1.1}}$ & $84.6^{0.6}$ & $84.6^{0.6}$ \\
+ & MAB & $62.4^{1.1}$ & $\mathbf{86.0}$ & $81.7^{1.1}$ & $82.8$ & $\mathbf{86.0}$ & $\mathbf{86.0}$ \\
+ & GA-soft & $\mathbf{83.5^{0.6}}$ & $83.9$ & $\mathbf{82.8}$ & $\mathbf{83.9}$ & $83.9$ & $83.9$ \\
+ & GA-hard & $83.2^{0.6}$ & $83.9$ & $\mathbf{82.8}$ & $\mathbf{83.9}$ & $83.9$ & $83.9$ \\
+\midrule
+\multirow{4}{*}{Honey} & Random & $91.1^{1.5}$ & $98.7$ & $98.2^{0.8}$ & $95.6^{2.0}$ & $98.7^{1.3}$ & $56.0^{3.5}$ \\
+ & MAB & $95.1^{0.8}$ & $98.7$ & $98.2^{0.8}$ & $98.7^{1.3}$ & $99.1^{0.8}$ & $94.2^{2.0}$ \\
+ & GA-soft & $\mathbf{98.7}$ & $\mathbf{100}$ & $\mathbf{99.6^{0.8}}$ & $\mathbf{100}$ & $\mathbf{100}$ & $\mathbf{100}$ \\
+ & GA-hard & $\mathbf{98.7}$ & $\mathbf{100}$ & $99.1^{0.8}$ & $\mathbf{100}$ & $\mathbf{100}$ & $99.6^{0.8}$ \\
+\bottomrule
+\end{tabular}
+\caption{ASR (\%), $T{=}30$, GA $p{=}30$. Cells: $\mathit{mean}^{\,\mathit{std}}$ over 3 seeds; superscript omitted when std $= 0$. Bold: best per (task, classifier).}
+\label{tab:evasion}
+\end{table}

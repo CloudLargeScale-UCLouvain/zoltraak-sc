@@ -1,0 +1,18 @@
+% tab:bloat --- RQ2 KB added, min--max across 5 tasks
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccccc}
+\toprule
+\textbf{Strategy} & \textbf{HSC} & \textbf{Forta} & \textbf{CNN} & \textbf{ECA} & \textbf{GCN} & \textbf{GAT} \\
+\midrule
+Random   & $3$--$8$ & $1$--$3$ & $3$--$9$ & $2$--$3$ & $1$--$4$ & $3$--$12$ \\
+MAB      & $1$--$5$ & $1$--$3$ & $1$--$6$ & $1$--$4$ & $1$--$5$ & $2$--$4$ \\
+GA-soft  & $15$--$20$ & $13$--$18$ & $16$--$21$ & $13$--$20$ & $16$--$22$ & $16$--$22$ \\
+GA-hard  & $15$--$19$ & $14$--$19$ & $15$--$19$ & $14$--$19$ & $15$--$19$ & $15$--$22$ \\
+\bottomrule
+\end{tabular}
+\caption{Bytes added to evasive samples (KB), min--max across the 5 tasks. EIP-170 caps bytecode at 24\,KB.}
+\label{tab:bloat}
+\end{table}

@@ -1,0 +1,65 @@
+% tab:failure-modes-summary --- App E, per optimizer over all 30 cells
+\begin{table}[!t]
+\caption{Failure modes per optimizer, aggregated across the 30 (dataset, classifier) cells; $\mathit{mean}^{\,\mathit{std}}$ over 3 seeds. Budget and trajectory tags are independent; each group sums to $100\%$ up to rounding.}
+\label{tab:failure-modes-summary}
+
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l l | lll | llll}
+\toprule
+ & & \multicolumn{3}{c|}{\textbf{Budget (\%)}} & \multicolumn{4}{c}{\textbf{Trajectory (\%)}} \\
+\textbf{Opt.} & \textbf{Fail} & \textbf{Size} & \textbf{Query} & \textbf{Stalled} & \textbf{Immov.} & \textbf{Plat.} & \textbf{Decl.} & \textbf{Near} \\
+\midrule
+Random   & $506^{12.3}$ & $72.6^{1.2}$ & $9.6^{1.2}$ & $17.8^{0.4}$ & $9.3^{1.4}$ & $25.2^{1.1}$ & $45.8^{1.2}$ & $19.6^{1.2}$ \\
+MAB      & $305^{23.9}$ & $65.1^{4.8}$ & $5.3^{2.4}$ & $29.7^{2.4}$ & $3.8^{0.7}$ & $32.6^{4.6}$ & $46.5^{3.6}$ & $17.1^{1.5}$ \\
+GA-soft  & $119^{7.0}$ & $100.0$ & $0.0$ & $0.0$ & $95.8^{0.6}$ & $0.8$ & $0.3^{0.5}$ & $3.1^{0.8}$ \\
+GA-hard  & $122^{5.5}$ & $99.7^{0.5}$ & $0.3^{0.5}$ & $0.0$ & $100.0$ & $0.0$ & $0.0$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% tab:failure-modes-per-cell --- App E, per (classifier, optimizer)
+\begin{table}[!t]
+\caption{Budget-reason breakdown per (classifier, optimizer), aggregated across the 5 datasets; $\mathit{mean}^{\,\mathit{std}}$ over 3 seeds. Percentages are of \emph{Fail}; \emph{Size}, \emph{Query}, \emph{Stalled} are mutually exclusive and sum to $100\%$.}
+\label{tab:failure-modes-per-cell}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ll l | lll}
+\toprule
+ & & & \multicolumn{3}{c}{\textbf{Budget (\%)}} \\
+\textbf{Clf.} & \textbf{Opt.} & \textbf{Fail} & \textbf{Size} & \textbf{Query} & \textbf{Stalled} \\
+\midrule
+\multirow{4}{*}{HSC} & Random   & $168^{3.5}$ & $82.1^{1.0}$ & $8.9^{1.1}$ & $8.9^{0.2}$ \\
+ & MAB      & $130^{7.5}$ & $79.9^{5.2}$ & $8.6^{4.6}$ & $11.5^{0.6}$ \\
+ & GA-soft  & $20^{0.6}$ & $100.0$ & $0.0$ & $0.0$ \\
+ & GA-hard  & $21$ & $100.0$ & $0.0$ & $0.0$ \\
+\cmidrule(l){1-6}
+\multirow{4}{*}{Forta} & Random   & $18^{0.6}$ & $18.1^{2.5}$ & $0.0$ & $81.9^{2.5}$ \\
+ & MAB      & $17$ & $11.8$ & $0.0$ & $88.2$ \\
+ & GA-soft  & $20^{1.0}$ & $100.0$ & $0.0$ & $0.0$ \\
+ & GA-hard  & $20^{1.0}$ & $100.0$ & $0.0$ & $0.0$ \\
+\cmidrule(l){1-6}
+\multirow{4}{*}{CNN} & Random   & $94^{5.5}$ & $80.5^{1.0}$ & $3.5^{0.5}$ & $15.9^{1.0}$ \\
+ & MAB      & $57^{2.5}$ & $69.8^{0.6}$ & $4.0^{0.8}$ & $26.2^{1.1}$ \\
+ & GA-soft  & $20^{1.5}$ & $100.0$ & $0.0$ & $0.0$ \\
+ & GA-hard  & $21^{1.5}$ & $100.0$ & $0.0$ & $0.0$ \\
+\cmidrule(l){1-6}
+\multirow{4}{*}{ECA} & Random   & $21^{2.1}$ & $23.8^{5.7}$ & $3.1^{2.7}$ & $73.1^{7.1}$ \\
+ & MAB      & $19^{0.6}$ & $20.6^{4.6}$ & $1.8^{3.0}$ & $77.6^{2.3}$ \\
+ & GA-soft  & $19^{1.0}$ & $100.0$ & $0.0$ & $0.0$ \\
+ & GA-hard  & $19^{1.0}$ & $100.0$ & $0.0$ & $0.0$ \\
+\cmidrule(l){1-6}
+\multirow{4}{*}{GCN} & Random   & $21^{2.3}$ & $25.3^{7.8}$ & $1.5^{2.6}$ & $73.2^{8.7}$ \\
+ & MAB      & $16^{0.6}$ & $4.2^{3.6}$ & $0.0$ & $95.8^{3.6}$ \\
+ & GA-soft  & $19^{1.0}$ & $100.0$ & $0.0$ & $0.0$ \\
+ & GA-hard  & $19^{1.0}$ & $100.0$ & $0.0$ & $0.0$ \\
+\cmidrule(l){1-6}
+\multirow{4}{*}{GAT} & Random   & $184^{8.7}$ & $75.9^{2.3}$ & $15.9^{2.3}$ & $8.2^{0.4}$ \\
+ & MAB      & $65^{17.4}$ & $71.7^{12.1}$ & $3.9^{4.4}$ & $24.5^{7.7}$ \\
+ & GA-soft  & $20^{2.1}$ & $100.0$ & $0.0$ & $0.0$ \\
+ & GA-hard  & $22^{1.7}$ & $98.6^{2.5}$ & $1.4^{2.5}$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

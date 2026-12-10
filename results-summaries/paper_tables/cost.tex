@@ -1,0 +1,18 @@
+% tab:cost --- RQ2 queries per sample, min--max across 5 tasks
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccccc}
+\toprule
+\textbf{Strategy} & \textbf{HSC} & \textbf{Forta} & \textbf{CNN} & \textbf{ECA} & \textbf{GCN} & \textbf{GAT} \\
+\midrule
+Random   & $6$--$12$ & $5$--$6$ & $6$--$11$ & $4$--$7$ & $5$--$6$ & $5$--$18$ \\
+MAB      & $3$--$12$ & $3$--$5$ & $3$--$7$ & $4$--$10$ & $3$--$6$ & $4$--$11$ \\
+GA-soft  & $31$--$40$ & $25$--$32$ & $30$--$36$ & $26$--$35$ & $25$--$32$ & $25$--$36$ \\
+GA-hard  & $30$--$41$ & $25$--$32$ & $30$--$38$ & $26$--$35$ & $25$--$32$ & $25$--$38$ \\
+\bottomrule
+\end{tabular}
+\caption{Classifier queries per sample, min--max across the 5 tasks. GA spends $p{=}30$ queries per step, capped at $500$.}
+\label{tab:cost}
+\end{table}

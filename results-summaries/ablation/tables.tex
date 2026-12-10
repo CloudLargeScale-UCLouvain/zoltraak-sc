@@ -1,0 +1,54 @@
+% tab:catalog-size body
+\datasetPhishingOne & 2 & 1 & 1 & 1 & 1 & 1 \\
+\datasetPhishingTwo & 2 & 1 & 1 & 1 & 1 & 2 \\
+\datasetRugPull     & 2 & 1 & 1 & 1 & 1 & 1 \\
+\datasetPonzi       & 2 & 1 & 1 & 1 & 1 & 1 \\
+\datasetHoneypot    & 2 & 1 & 1 & 1 & 1 & 1 \\
+
+% tab:loo body
+\datasetPhishingOne & $2$~\transIdByteMimicry & $0$ & $1$~\transIdPushExtend & $0$ & $0$ & $55$~\transIdByteMimicry \\
+\datasetPhishingTwo & $34$~\transIdByteMimicry & $0$ & $15$~\transIdLiveNops & $0$ & $0$ & $43$~\transIdByteMimicry \\
+\datasetRugPull & $24$~\transIdByteMimicry & $0$ & $35$~\transIdLiveNops & $0$ & $6$~\transIdLiveNops & $0$ \\
+\datasetPonzi & $17$~\transIdByteMimicry & $1$~\transIdPushExtend & $47$~\transIdLiveNops & $3$~\transIdSelectorSplit & $13$~\transIdLiveNops & $14$~\transIdLiveNops \\
+\datasetHoneypot & $49$~\transIdByteMimicry & $1$~\transIdLiveNops & $4$~\transIdLiveNops & $4$~\transIdByteMimicry & $4$~\transIdLiveNops & $19$~\transIdByteMimicry \\
+
+% tab:mab-dominant body
+HSC
+  & \transIdByteMimicry
+  & \transIdByteMimicry
+  & \transIdByteMimicry
+  & \transIdByteMimicry
+  & \transIdByteMimicry \\
+Forta
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops \\
+CNN
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops \\
+ECA
+  & \transIdAddRewrite
+  & \transIdPushExtend
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdFakeBranch \\
+GCN
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdByteMimicry \\
+GAT
+  & \transIdByteMimicry
+  & \transIdByteMimicry
+  & \transIdLiveNops
+  & \transIdLiveNops
+  & \transIdLiveNops \\
+
+% tab:mab-dominant caption counts
+\transIdLiveNops~($19$), \transIdByteMimicry~($8$), \transIdAddRewrite~($1$), \transIdFakeBranch~($1$), \transIdPushExtend~($1$)

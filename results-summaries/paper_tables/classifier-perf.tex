@@ -1,0 +1,40 @@
+% tab:classifier-perf --- §4 methodology, trained-model performance on unperturbed test set
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{ll cccccc}
+\toprule
+\textbf{Task} & & \textbf{HSC} & \textbf{Forta} & \textbf{CNN} & \textbf{ECA} & \textbf{GCN} & \textbf{GAT} \\
+\midrule
+\multirow{4}{*}{Phishing-1} & Acc  & 94.19 & 89.68 & 94.77 & 87.60 & 88.46 & 88.39 \\
+ & Prec.   & 96.22 & 88.59 & 96.97 & 87.89 & 88.31 & 87.86 \\
+ & Rec.   & 91.91 & 90.90 & 92.34 & 86.99 & 88.44 & 88.87 \\
+ & F1  & 94.01 & 89.73 & 94.60 & 87.44 & 88.38 & 88.36 \\
+\midrule
+\multirow{4}{*}{Phishing-2} & Acc  & 95.19 & 94.50 & 96.22 & 86.60 & 93.99 & 91.58 \\
+ & Prec.   & 94.58 & 93.02 & 96.86 & 89.30 & 94.14 & 92.31 \\
+ & Rec.   & 95.88 & 96.22 & 95.53 & 83.16 & 93.81 & 90.72 \\
+ & F1  & 95.22 & 94.59 & 96.19 & 86.12 & 93.98 & 91.51 \\
+\midrule
+\multirow{4}{*}{Rug Pull} & Acc  & 92.70 & 88.69 & 88.56 & 87.35 & 88.08 & 88.93 \\
+ & Prec.   & 93.12 & 86.47 & 82.42 & 89.05 & 83.95 & 86.04 \\
+ & Rec.   & 92.21 & 91.73 & 98.05 & 85.16 & 94.16 & 92.94 \\
+ & F1  & 92.67 & 89.02 & 89.56 & 87.06 & 88.76 & 89.36 \\
+\midrule
+\multirow{4}{*}{Ponzi} & Acc  & 94.53 & 91.97 & 94.89 & 74.82 & 86.13 & 87.59 \\
+ & Prec.   & 94.20 & 90.78 & 93.01 & 73.60 & 85.11 & 84.56 \\
+ & Rec.   & 94.89 & 93.43 & 97.08 & 77.37 & 87.59 & 91.97 \\
+ & F1  & 94.55 & 92.09 & 95.00 & 75.44 & 86.33 & 88.11 \\
+\midrule
+\multirow{4}{*}{Honeypot} & Acc  & 96.36 & 93.64 & 93.64 & 74.09 & 89.09 & 90.91 \\
+ & Prec.   & 96.36 & 92.86 & 92.85 & 70.54 & 91.35 & 90.18 \\
+ & Rec.   & 96.36 & 94.55 & 94.55 & 82.73 & 86.36 & 91.82 \\
+ & F1  & 96.36 & 93.69 & 93.69 & 76.15 & 88.79 & 90.99 \\
+\bottomrule
+\end{tabular}
+\caption{Classifier performance (\%) on the unperturbed test set (malicious as positive class).
+Acc: accuracy; Prec.: precision; Rec.: recall; F1: harmonic mean.}
+\label{tab:classifier-perf}
+\end{table}

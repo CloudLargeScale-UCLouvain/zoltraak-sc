@@ -1,0 +1,203 @@
+Wrote results-summaries/adv-training/adv_training_main.csv
+Wrote results-summaries/adv-training/adv_training_amr.csv
+Wrote results-summaries/adv-training/adv_training_reclass.csv
+
+=====================================================================================================================================================================================================================================================================================================================================================
+TABLE 1 — Adversarial training (all values are percentages)
+   clean = accuracy on clean test set.
+   ASR_random  = attack success rate under the Random attacker (matched test subset).
+   ASR_<agent> = attack success rate per re-attack agent (matched subset): random, mab, ga.
+   C0 = baseline model. Cadv (gen=X) = retrained on C0 + adv examples from gen X.
+=====================================================================================================================================================================================================================================================================================================================================================
+                                      OpcHist                                              Forta                                                CNN                                                GAT                                                GCN                                                ECA                                          
+Dataset      Training                  clean    ASR_random       ASR_mab   ASR_ga_soft    clean    ASR_random       ASR_mab   ASR_ga_soft    clean    ASR_random       ASR_mab   ASR_ga_soft    clean    ASR_random       ASR_mab   ASR_ga_soft    clean    ASR_random       ASR_mab   ASR_ga_soft    clean    ASR_random       ASR_mab   ASR_ga_soft
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+phish-1      C0 (no adv. training)      94.3          97.6          98.4          99.8     89.7          99.6          99.8          99.6     94.8         100.0         100.0          99.8     88.4          80.6          96.2          99.6     88.5         100.0         100.0          99.8     87.6          99.8         100.0         100.0
+             Cadv (gen=random)          94.8           0.0           0.2           0.2     90.5           0.0           0.0           3.5     94.0           0.9           0.0           6.9     88.5           2.7           0.0          71.3     89.2           4.0           0.0          71.2     86.8          89.0          82.7          99.8
+             Cadv (gen=ga)              94.5           3.3          11.6          21.4     90.5           9.3          84.9          72.2     93.7          10.2          32.6          86.2     88.9          17.6          83.3          87.1     88.6          52.7          99.3          99.8     86.6          95.9          97.6          99.6
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+rug-pull     C0 (no adv. training)      92.8          68.2          76.5          98.8     88.7          99.4          99.4          98.8     88.6          76.1          89.0          98.8     88.9          99.4          99.4          98.8     88.1          99.0          99.7          99.0     87.4          99.7          99.7          99.4
+             Cadv (gen=random)          92.9           0.3           0.0           7.3     88.0           6.4          81.7          85.1     92.6           1.5           0.0           8.3     88.0           3.7           0.0          63.1     84.7           2.9           0.7          59.1     84.1          91.9          99.7          99.4
+             Cadv (gen=ga)              93.2           4.9          11.6          15.0     87.8          30.2          99.1          97.9     92.7           6.4          13.8          37.3     86.4          47.1          88.1          98.8     86.5          53.4          75.6          99.0     86.5          97.7          99.0          98.7
+
+==============================================================================
+TABLE 3 — Attack Mitigation Rate (AMR) per classifier / gen_agent / attacker
+   AMR = (ASR_C0 − ASR_Cadv) / ASR_C0  (higher = better; 100 = full mitigation)
+   One AMR column per re-attack agent: random, mab, ga.
+==============================================================================
+                                      OpcHist                                     Forta                                       CNN                                       GAT                                       GCN                                       ECA                            
+Dataset      Training              AMR_random       AMR_mab   AMR_ga_soft    AMR_random       AMR_mab   AMR_ga_soft    AMR_random       AMR_mab   AMR_ga_soft    AMR_random       AMR_mab   AMR_ga_soft    AMR_random       AMR_mab   AMR_ga_soft    AMR_random       AMR_mab   AMR_ga_soft
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+phish-1      Cadv (gen=random)          100.0          99.8          99.8         100.0         100.0          96.5          99.1         100.0          93.1          96.6         100.0          28.4          96.0         100.0          28.7          10.8          17.3           0.2
+             Cadv (gen=ga)               96.7          88.2          78.6          90.7          14.9          27.5          89.8          67.5          13.7          78.2          13.4          12.4          47.3           0.7          -0.0           3.9           2.4           0.4
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+rug-pull     Cadv (gen=random)           99.5         100.0          92.6          93.6          17.8          13.9          98.0         100.0          91.6          96.3         100.0          36.1          97.1          99.3          40.3           7.8          -0.0           0.0
+             Cadv (gen=ga)               92.8          84.8          84.8          69.6           0.3           0.9          91.6          84.5          62.2          52.6          11.4          -0.0          46.3          24.2          -0.0           1.6           0.3          -0.0
+
+==============================================================================
+TABLE 2 — Residual ASR on RQ1 evasive pool per hardened model (lower=better)
+   rows  : generator that produced the original RQ1 evasive samples
+   cols  : hardened model = classifier retrained on (dataset, gen_agent)
+   value : % of that RQ1 pool that remains evasive on Cadv
+           (= still_evasive / original_n_evasive; 0 = fully reclassified)
+==============================================================================
+
+  OpcHist (opcode_histogram)
+  --------------------------
+                           phish-1          phish-1             rug-pull         rug-pull
+  source        trained on: random   trained on: ga   trained on: random   trained on: ga
+  ---------------------------------------------------------------------------------------
+  Random                       0.0              2.0                  0.3              3.4
+  MAB                          0.0              2.2                  0.0              1.9
+  GA (soft)                    0.0              0.0                  0.0              0.2
+  GA (hard)                    0.0              0.0                  0.0              0.0
+  ---------------------------------------------------------------------------------------
+  Overall                      0.0              1.0                  0.1              1.2
+
+  Forta (forta_ngram)
+  -------------------
+                           phish-1          phish-1             rug-pull         rug-pull
+  source        trained on: random   trained on: ga   trained on: random   trained on: ga
+  ---------------------------------------------------------------------------------------
+  Random                       0.0              5.9                  0.0             18.0
+  MAB                          0.0              0.1                  0.0             30.0
+  GA (soft)                    0.0              0.1                  0.0              0.3
+  GA (hard)                    0.0              0.0                  2.2              5.6
+  ---------------------------------------------------------------------------------------
+  Overall                      0.0              1.5                  0.5             13.5
+
+  CNN (cnn_bytecode)
+  ------------------
+                           phish-1          phish-1             rug-pull         rug-pull
+  source        trained on: random   trained on: ga   trained on: random   trained on: ga
+  ---------------------------------------------------------------------------------------
+  Random                       0.5              4.0                  0.1              4.0
+  MAB                          0.1              0.1                  0.0              1.2
+  GA (soft)                    0.0              0.0                  0.0              0.0
+  GA (hard)                    0.0              0.2                  0.0              1.0
+  ---------------------------------------------------------------------------------------
+  Overall                      0.1              1.1                  0.0              1.4
+
+  GAT (gat_cfg)
+  -------------
+                           phish-1          phish-1             rug-pull         rug-pull
+  source        trained on: random   trained on: ga   trained on: random   trained on: ga
+  ---------------------------------------------------------------------------------------
+  Random                       0.2             14.9                  1.4             14.6
+  MAB                          0.2             51.2                  0.5              8.2
+  GA (soft)                    6.4              8.1                  0.4              0.5
+  GA (hard)                    0.0              0.0                  0.4             31.1
+  ---------------------------------------------------------------------------------------
+  Overall                      1.8             18.1                  0.7             13.6
+
+  GCN (gcn_cfg)
+  -------------
+                           phish-1          phish-1             rug-pull         rug-pull
+  source        trained on: random   trained on: ga   trained on: random   trained on: ga
+  ---------------------------------------------------------------------------------------
+  Random                       1.2             16.3                  2.3             30.8
+  MAB                          0.2              0.2                  0.0              2.0
+  GA (soft)                    0.0              0.3                  0.4              0.7
+  GA (hard)                    0.0             16.3                  1.8             36.3
+  ---------------------------------------------------------------------------------------
+  Overall                      0.3              8.3                  1.1             17.4
+
+  ECA (eca_efficientnet)
+  ----------------------
+                           phish-1          phish-1             rug-pull         rug-pull
+  source        trained on: random   trained on: ga   trained on: random   trained on: ga
+  ---------------------------------------------------------------------------------------
+  Random                      24.2             59.7                 30.7             79.1
+  MAB                         27.4             62.0                 23.4             70.9
+  GA (soft)                   47.4              3.9                 93.7             12.8
+  GA (hard)                   26.0              1.5                 71.7             17.8
+  ---------------------------------------------------------------------------------------
+  Overall                     31.3             31.8                 54.8             45.2
+
+==============================================================================
+MARKDOWN — Table 1
+==============================================================================
+| Dataset | Training | OpcHist clean | OpcHist ASR_random | OpcHist ASR_mab | OpcHist ASR_ga_soft | Forta clean | Forta ASR_random | Forta ASR_mab | Forta ASR_ga_soft | CNN clean | CNN ASR_random | CNN ASR_mab | CNN ASR_ga_soft | GAT clean | GAT ASR_random | GAT ASR_mab | GAT ASR_ga_soft | GCN clean | GCN ASR_random | GCN ASR_mab | GCN ASR_ga_soft | ECA clean | ECA ASR_random | ECA ASR_mab | ECA ASR_ga_soft |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| phish-1 | C0 (no adv. training) | 94.3 | 97.6 | 98.4 | 99.8 | 89.7 | 99.6 | 99.8 | 99.6 | 94.8 | 100.0 | 100.0 | 99.8 | 88.4 | 80.6 | 96.2 | 99.6 | 88.5 | 100.0 | 100.0 | 99.8 | 87.6 | 99.8 | 100.0 | 100.0 |
+| phish-1 | Cadv (gen=random) | 94.8 | 0.0 | 0.2 | 0.2 | 90.5 | 0.0 | 0.0 | 3.5 | 94.0 | 0.9 | 0.0 | 6.9 | 88.5 | 2.7 | 0.0 | 71.3 | 89.2 | 4.0 | 0.0 | 71.2 | 86.8 | 89.0 | 82.7 | 99.8 |
+| phish-1 | Cadv (gen=ga) | 94.5 | 3.3 | 11.6 | 21.4 | 90.5 | 9.3 | 84.9 | 72.2 | 93.7 | 10.2 | 32.6 | 86.2 | 88.9 | 17.6 | 83.3 | 87.1 | 88.6 | 52.7 | 99.3 | 99.8 | 86.6 | 95.9 | 97.6 | 99.6 |
+| rug-pull | C0 (no adv. training) | 92.8 | 68.2 | 76.5 | 98.8 | 88.7 | 99.4 | 99.4 | 98.8 | 88.6 | 76.1 | 89.0 | 98.8 | 88.9 | 99.4 | 99.4 | 98.8 | 88.1 | 99.0 | 99.7 | 99.0 | 87.4 | 99.7 | 99.7 | 99.4 |
+| rug-pull | Cadv (gen=random) | 92.9 | 0.3 | 0.0 | 7.3 | 88.0 | 6.4 | 81.7 | 85.1 | 92.6 | 1.5 | 0.0 | 8.3 | 88.0 | 3.7 | 0.0 | 63.1 | 84.7 | 2.9 | 0.7 | 59.1 | 84.1 | 91.9 | 99.7 | 99.4 |
+| rug-pull | Cadv (gen=ga) | 93.2 | 4.9 | 11.6 | 15.0 | 87.8 | 30.2 | 99.1 | 97.9 | 92.7 | 6.4 | 13.8 | 37.3 | 86.4 | 47.1 | 88.1 | 98.8 | 86.5 | 53.4 | 75.6 | 99.0 | 86.5 | 97.7 | 99.0 | 98.7 |
+
+==============================================================================
+MARKDOWN — Table 3 (AMR)
+==============================================================================
+| Dataset | Training | OpcHist AMR_random | OpcHist AMR_mab | OpcHist AMR_ga_soft | Forta AMR_random | Forta AMR_mab | Forta AMR_ga_soft | CNN AMR_random | CNN AMR_mab | CNN AMR_ga_soft | GAT AMR_random | GAT AMR_mab | GAT AMR_ga_soft | GCN AMR_random | GCN AMR_mab | GCN AMR_ga_soft | ECA AMR_random | ECA AMR_mab | ECA AMR_ga_soft |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| phish-1 | Cadv (gen=random) | 100.0 | 99.8 | 99.8 | 100.0 | 100.0 | 96.5 | 99.1 | 100.0 | 93.1 | 96.6 | 100.0 | 28.4 | 96.0 | 100.0 | 28.7 | 10.8 | 17.3 | 0.2 |
+| phish-1 | Cadv (gen=ga) | 96.7 | 88.2 | 78.6 | 90.7 | 14.9 | 27.5 | 89.8 | 67.5 | 13.7 | 78.2 | 13.4 | 12.4 | 47.3 | 0.7 | -0.0 | 3.9 | 2.4 | 0.4 |
+| rug-pull | Cadv (gen=random) | 99.5 | 100.0 | 92.6 | 93.6 | 17.8 | 13.9 | 98.0 | 100.0 | 91.6 | 96.3 | 100.0 | 36.1 | 97.1 | 99.3 | 40.3 | 7.8 | -0.0 | 0.0 |
+| rug-pull | Cadv (gen=ga) | 92.8 | 84.8 | 84.8 | 69.6 | 0.3 | 0.9 | 91.6 | 84.5 | 62.2 | 52.6 | 11.4 | -0.0 | 46.3 | 24.2 | -0.0 | 1.6 | 0.3 | -0.0 |
+
+==============================================================================
+MARKDOWN — Table 2
+==============================================================================
+**OpcHist** (opcode_histogram)  — cells = residual ASR on RQ1 pool (lower=better)
+
+| source | phish-1<br>trained on: random | phish-1<br>trained on: ga | rug-pull<br>trained on: random | rug-pull<br>trained on: ga |
+| :--- | ---: | ---: | ---: | ---: |
+| Random | 0.0 | 2.0 | 0.3 | 3.4 |
+| MAB | 0.0 | 2.2 | 0.0 | 1.9 |
+| GA (soft) | 0.0 | 0.0 | 0.0 | 0.2 |
+| GA (hard) | 0.0 | 0.0 | 0.0 | 0.0 |
+| **Overall** | 0.0 | 1.0 | 0.1 | 1.2 |
+
+**Forta** (forta_ngram)  — cells = residual ASR on RQ1 pool (lower=better)
+
+| source | phish-1<br>trained on: random | phish-1<br>trained on: ga | rug-pull<br>trained on: random | rug-pull<br>trained on: ga |
+| :--- | ---: | ---: | ---: | ---: |
+| Random | 0.0 | 5.9 | 0.0 | 18.0 |
+| MAB | 0.0 | 0.1 | 0.0 | 30.0 |
+| GA (soft) | 0.0 | 0.1 | 0.0 | 0.3 |
+| GA (hard) | 0.0 | 0.0 | 2.2 | 5.6 |
+| **Overall** | 0.0 | 1.5 | 0.5 | 13.5 |
+
+**CNN** (cnn_bytecode)  — cells = residual ASR on RQ1 pool (lower=better)
+
+| source | phish-1<br>trained on: random | phish-1<br>trained on: ga | rug-pull<br>trained on: random | rug-pull<br>trained on: ga |
+| :--- | ---: | ---: | ---: | ---: |
+| Random | 0.5 | 4.0 | 0.1 | 4.0 |
+| MAB | 0.1 | 0.1 | 0.0 | 1.2 |
+| GA (soft) | 0.0 | 0.0 | 0.0 | 0.0 |
+| GA (hard) | 0.0 | 0.2 | 0.0 | 1.0 |
+| **Overall** | 0.1 | 1.1 | 0.0 | 1.4 |
+
+**GAT** (gat_cfg)  — cells = residual ASR on RQ1 pool (lower=better)
+
+| source | phish-1<br>trained on: random | phish-1<br>trained on: ga | rug-pull<br>trained on: random | rug-pull<br>trained on: ga |
+| :--- | ---: | ---: | ---: | ---: |
+| Random | 0.2 | 14.9 | 1.4 | 14.6 |
+| MAB | 0.2 | 51.2 | 0.5 | 8.2 |
+| GA (soft) | 6.4 | 8.1 | 0.4 | 0.5 |
+| GA (hard) | 0.0 | 0.0 | 0.4 | 31.1 |
+| **Overall** | 1.8 | 18.1 | 0.7 | 13.6 |
+
+**GCN** (gcn_cfg)  — cells = residual ASR on RQ1 pool (lower=better)
+
+| source | phish-1<br>trained on: random | phish-1<br>trained on: ga | rug-pull<br>trained on: random | rug-pull<br>trained on: ga |
+| :--- | ---: | ---: | ---: | ---: |
+| Random | 1.2 | 16.3 | 2.3 | 30.8 |
+| MAB | 0.2 | 0.2 | 0.0 | 2.0 |
+| GA (soft) | 0.0 | 0.3 | 0.4 | 0.7 |
+| GA (hard) | 0.0 | 16.3 | 1.8 | 36.3 |
+| **Overall** | 0.3 | 8.3 | 1.1 | 17.4 |
+
+**ECA** (eca_efficientnet)  — cells = residual ASR on RQ1 pool (lower=better)
+
+| source | phish-1<br>trained on: random | phish-1<br>trained on: ga | rug-pull<br>trained on: random | rug-pull<br>trained on: ga |
+| :--- | ---: | ---: | ---: | ---: |
+| Random | 24.2 | 59.7 | 30.7 | 79.1 |
+| MAB | 27.4 | 62.0 | 23.4 | 70.9 |
+| GA (soft) | 47.4 | 3.9 | 93.7 | 12.8 |
+| GA (hard) | 26.0 | 1.5 | 71.7 | 17.8 |
+| **Overall** | 31.3 | 31.8 | 54.8 | 45.2 |
+
+--- sanity warnings ---
+(none)
