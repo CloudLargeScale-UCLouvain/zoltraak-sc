@@ -10,6 +10,8 @@ The repository also contains six target classifiers, five detection tasks,
 adversarial training, transferability, a transform ablation, and an on-chain
 replay tool that checks that rewritten contracts behave like the originals.
 
+To reproduce the paper's results, use the [`paper`](https://github.com/CloudLargeScale-UCLouvain/zoltraak-sc/tree/paper) branch.
+
 ## Quick start
 
 ```bash
